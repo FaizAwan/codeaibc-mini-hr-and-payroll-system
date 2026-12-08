@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign up | Nexora People</title>
+  <link rel="stylesheet" href="css/stylex.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">Nexora People</a>
+      <div class="nav-links"><a href="login.html">Login</a></div>
+    </div>
+  </nav>
+  <div class="container">
+    <div class="card auth-box">
+      <h2>Create your company account</h2>
+      <p style="color:var(--muted)">14-day free trial. Then PKR 6,000 per month.</p>
+      <form id="signupForm">
+        <div class="form-row"><label>Company name</label><input name="company" required></div>
+        <div class="form-row"><label>Your full name</label><input name="full_name" required></div>
+        <div class="form-row"><label>Work email</label><input name="email" type="email" required></div>
+        <div class="form-row"><label>Password (min 8 characters)</label><input name="password" type="password" minlength="8" required></div>
+        <p id="formMsg"></p>
+        <button class="btn" type="submit" style="width:100%">Sign up</button>
+      </form>
+      <p style="margin-top:14px">Already registered? <a href="login.html">Login</a></p>
+    </div>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/public.js"></script>
+</body>
+</html>

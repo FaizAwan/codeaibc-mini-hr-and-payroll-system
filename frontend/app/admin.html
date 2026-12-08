@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Admin | HR &amp; Payroll</title>
+  <link rel="stylesheet" href="../css/stylex.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="dashboard.html">HR &amp; Payroll</a>
+      <div id="sidebarLinks"></div>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div><button class="btn btn-sm btn-outline menu-btn" id="menuBtn">Menu</button> <strong>Super Admin Panel</strong></div>
+        <span id="userName" style="color:var(--muted)"></span>
+      </div>
+      <div class="container">
+        <div class="grid" id="stats"></div>
+
+        <h3 style="margin-top:28px">Tenants (companies)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Company</th><th>Email</th><th>Plan</th><th>Valid until</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="tenantRows"></tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:28px">Payments</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Company</th><th>Amount (PKR)</th><th>Method</th><th>Reference</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="paymentRows"></tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:28px">Plans</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Price (PKR)</th><th>Max employees</th><th>Active</th></tr></thead>
+            <tbody id="planRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/pages/admin.js"></script>
+</body>
+</html>

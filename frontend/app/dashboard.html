@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | HR &amp; Payroll</title>
+  <link rel="stylesheet" href="../css/stylex.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="dashboard.html">HR &amp; Payroll</a>
+      <div id="sidebarLinks"></div>
+      <a href="#" id="logoutBtn">Logout</a>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <button class="btn btn-sm btn-outline menu-btn" id="menuBtn">Menu</button>
+          <strong id="companyName"></strong>
+        </div>
+        <span id="userName" style="color:var(--muted)"></span>
+      </div>
+      <div class="container">
+        <h2>Dashboard</h2>
+        <div class="grid" id="stats"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script>
+    (async () => {
+      const user = await requireUser();
+      if (!user) return;
+      buildSidebar(user.role, "dashboard.html");
+      try {
+        const data = await api("/dashboard/");
+        const s = data.stats;
+        const cards = data.role === "employee"
+          ? [["Pending leaves", s.my_leaves_pending], ["My salary total (PKR)", s.my_salary_total]]
+          : [
+              ["Active employees", s.total_employees],
+              ["Present today", s.present_today],
+              ["Absent today", s.absent_today],
+              ["Pending leaves", s.pending_leaves],
+              ["Payroll this month (PKR)", s.payroll_total],
+              ["Deductions this month (PKR)", s.deductions_total],
+            ];
+        document.getElementById("stats").innerHTML = cards.map(([label, value]) =>
+          `<div class="card"><div class="stat-value">${esc(value)}</div><div class="stat-label">${esc(label)}</div></div>`
+        ).join("");
+      } catch (err) {
+        if (err.status === 402) location.href = "billing.html";
+        else toast(err.message, false);
+      }
+    })();
+    document.getElementById("logoutBtn").onclick = async (e) => {
+      e.preventDefault();
+      await api("/auth/logout/", { method: "POST" });
+      location.href = "../login.html";
+    };
+    document.getElementById("menuBtn").onclick = () => document.getElementById("sidebar").classList.toggle("open");
+  </script>
+</body>
+</html>

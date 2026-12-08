@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Nexora People</title>
+  <link rel="stylesheet" href="css/stylex.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">Nexora People</a>
+      <div class="nav-links"><a href="signup.html">Sign up</a></div>
+    </div>
+  </nav>
+  <div class="container">
+    <div class="card auth-box">
+      <h2>Welcome back</h2>
+      <form id="loginForm">
+        <div class="form-row"><label>Email</label><input name="email" type="email" required></div>
+        <div class="form-row"><label>Password</label><input name="password" type="password" required></div>
+        <p id="formMsg"></p>
+        <button class="btn" type="submit" style="width:100%">Login</button>
+      </form>
+      <p style="margin-top:14px">New company? <a href="signup.html">Sign up</a></p>
+    </div>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/public.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexora People | Contact Us</title>
+  <link rel="stylesheet" href="css/stylex.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <span class="brand">Nexora People</span>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="features.html">Features</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+      <div id="authButtons"></div>
+    </div>
+  </nav>
+
+  <section class="section">
+    <div class="container" style="max-width:640px">
+      <h1>Contact us</h1>
+      <p>Send us a message and our team will reply soon. Your message is stored securely in our database.</p>
+      <form id="contactForm" class="card">
+        <div class="form-row"><label>Your name</label><input name="name" required></div>
+        <div class="form-row"><label>Email</label><input name="email" type="email" required></div>
+        <div class="form-row"><label>Company (optional)</label><input name="company"></div>
+        <div class="form-row"><label>Message</label><textarea name="message" required></textarea></div>
+        <p id="contactMsg"></p>
+        <button class="btn" type="submit">Send message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer"><p>© Nexora People</p></footer>
+  <script src="js/api.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/public.js"></script>
+</body>
+</html>

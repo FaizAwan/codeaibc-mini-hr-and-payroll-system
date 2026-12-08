@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscription | HR &amp; Payroll</title>
+  <link rel="stylesheet" href="../css/stylex.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="dashboard.html">HR &amp; Payroll</a>
+      <div id="sidebarLinks"></div>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div><button class="btn btn-sm btn-outline menu-btn" id="menuBtn">Menu</button> <strong id="companyName"></strong></div>
+        <span id="userName" style="color:var(--muted)"></span>
+      </div>
+      <div class="container">
+        <h2>Subscription</h2>
+        <div class="grid">
+          <div class="card">
+            <div class="stat-value" id="price">PKR 6,000</div>
+            <div class="stat-label">per month</div>
+            <p id="status" style="margin-top:12px"></p>
+          </div>
+          <div class="card">
+            <h3>Pay now</h3>
+            <form id="payForm">
+              <div class="form-row">
+                <label>Payment method</label>
+                <select name="method">
+                  <option value="jazzcash">JazzCash</option>
+                  <option value="easypaisa">EasyPaisa</option>
+                  <option value="card">Card</option>
+                  <option value="bank">Bank transfer (needs super admin approval)</option>
+                </select>
+              </div>
+              <div class="form-row"><label>Transaction reference</label><input name="reference"></div>
+              <p id="payMsg"></p>
+              <button class="btn" type="submit">Submit payment</button>
+            </form>
+          </div>
+        </div>
+        <h3 style="margin-top:28px">Payment history</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Date</th><th>Amount (PKR)</th><th>Method</th><th>Status</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/pages/billing.js"></script>
+</body>
+</html>

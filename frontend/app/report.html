@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthly Report | HR &amp; Payroll</title>
+  <link rel="stylesheet" href="../css/stylex.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="dashboard.html">HR &amp; Payroll</a>
+      <div id="sidebarLinks"></div>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div><button class="btn btn-sm btn-outline menu-btn" id="menuBtn">Menu</button> <strong id="companyName"></strong></div>
+        <span id="userName" style="color:var(--muted)"></span>
+      </div>
+      <div class="container">
+        <div class="toolbar no-print">
+          <h2 style="margin:0">Monthly payroll report</h2>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <input type="month" id="month" style="max-width:200px">
+            <button class="btn" id="loadBtn">Load</button>
+            <button class="btn btn-outline" onclick="window.print()">Print</button>
+          </div>
+        </div>
+        <div class="card" id="report">
+          <h3 id="reportTitle"></h3>
+          <div class="table-wrap" style="box-shadow:none">
+            <table>
+              <thead><tr><th>Employee</th><th>Days</th><th>Rate</th><th>Deductions</th><th>Net pay (PKR)</th></tr></thead>
+              <tbody id="rows"></tbody>
+              <tfoot><tr><th colspan="4">Total net pay</th><th id="total"></th></tr></tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/pages/report.js"></script>
+</body>
+</html>

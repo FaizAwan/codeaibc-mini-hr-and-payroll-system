@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Departments | HR &amp; Payroll</title>
+  <link rel="stylesheet" href="../css/stylex.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="dashboard.html">HR &amp; Payroll</a>
+      <div id="sidebarLinks"></div>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div><button class="btn btn-sm btn-outline menu-btn" id="menuBtn">Menu</button> <strong id="companyName"></strong></div>
+        <span id="userName" style="color:var(--muted)"></span>
+      </div>
+      <div class="container">
+        <h2>Departments</h2>
+        <div class="toolbar">
+          <input id="search" placeholder="Search departments">
+          <button class="btn" id="addBtn">+ Add department</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Actions</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <h3 id="modalTitle"></h3>
+      <form id="modalForm"></form>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/pages/departments.js"></script>
+</body>
+</html>
